@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>宜蘭兩天一夜行程</title>
+
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  background: #f5f7fa;
+}
+
+header {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.container {
+  padding: 15px;
+}
+
+.tab {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.tab button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #ddd;
+  cursor: pointer;
+}
+
+.tab button.active {
+  background: #4facfe;
+  color: white;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.time {
+  font-weight: bold;
+  color: #4facfe;
+}
+
+.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.checkbox {
+  float: right;
+}
+
+.map-btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  background: #4facfe;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.footer {
+  text-align: center;
+  padding: 10px;
+  color: #999;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🚗 宜蘭兩天一夜</h2>
+  <p>8/22 - 8/23 小團行程</p>
+</header>
+
+<div class="container">
+
+  <div class="tab">
+    <button onclick="showDay(1)" class="active" id="tab1">Day 1</button>
+    <button onclick="showDay(2)" id="tab2">Day 2</button>
+  </div>
+
+  <!-- Day 1 -->
+  <div id="day1">
+
+    <div class="card">
+      <span class="time">12:00 - 13:30</span>
+      <input type="checkbox" class="checkbox" onclick="toggle(this)">
+      <p>午餐（紅樓中餐廳）</p>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=蘭城晶英酒店紅樓中餐廳" target="_blank">📍導航</a>
+    </div>
+
+    <div class="card">
+      <span class="time">14:00 - 16:00</span>
+      <input type="checkbox" class="checkbox" onclick="toggle(this)">
+      <p>梅花湖</p>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=梅花湖 宜蘭" target="_blank">📍導航</a>
+    </div>
+
+    <div class="card">
+      <span class="time">16:00</span>
+      <input type="checkbox" class="checkbox" onclick="toggle(this)">
+      <p>入住住宿（礁溪老爺 / 煙波）</p>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=礁溪老爺酒店" target="_blank">📍導航</a>
+    </div>
+
+    <div class="card">
+      <span class="time">18:00 - 21:00</span>
+      <input type="checkbox" class="checkbox" onclick="toggle(this)">
+      <p>羅東夜市</p>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=羅東夜市" target="_blank">📍導航</a>
+    </div>
+
+  </div>
+
+  <!-- Day 2 -->
+  <div id="day2" style="display:none;">
+
+    <div class="card">
+      <span class="time">09:00</span>
+      <input type="checkbox" class="checkbox" onclick="toggle(this)">
+      <p>活動集合點（溯溪 / 漂漂河 / 沙灘車）</p>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=宜蘭溯溪活動" target="_blank">📍導航</a>
+    </div>
+
+    <div class="card">
+      <span class="time">16:30 - 18:00</span>
+      <input type="checkbox" class="checkbox" onclick="toggle(this)">
+      <p>返回台北</p>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&destination=台北市" target="_blank">📍導航</a>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="footer">
+  點擊📍即可導航
+</div>
+
+<script>
+function showDay(day) {
+  document.getElementById('day1').style.display = day === 1 ? 'block' : 'none';
+  document.getElementById('day2').style.display = day === 2 ? 'block' : 'none';
+  
+  document.getElementById('tab1').classList.toggle('active', day === 1);
+  document.getElementById('tab2').classList.toggle('active', day === 2);
+}
+
+function toggle(checkbox) {
+  const card = checkbox.parentElement;
+  card.classList.toggle('done', checkbox.checked);
+}
+</script>
+
+</body>
+</html>
